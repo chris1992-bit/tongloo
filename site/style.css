@@ -1,83 +1,250 @@
-*{box-sizing:border-box}
-:root{--ink:#191a1c;--red:#fc421b;--line:#c9cac8;--paper:#f5f5f2;--edge:5vw;--top:90px;color:var(--ink);background:var(--paper);font:16px/1.6 "Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
-body,h1,h2,h3,p{margin:0}
-[hidden]{display:none!important}
-button,a,summary{color:inherit;font:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
-button{border:0;padding:0;background:none;min-height:44px}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1769da;outline-offset:4px}
-header,nav,.brand,.copy,.start,footer{display:flex;align-items:center}
-header,footer{padding:0 var(--edge);height:var(--top);gap:3vw;font-size:15px;font-weight:500}
-.brand{margin-right:auto;font:bold 29px Arial;letter-spacing:-1.6px;gap:9px}
-.brand b{font:650 21px "PingFang SC",sans-serif;letter-spacing:-1px}
-nav{gap:2.6vw}
-.copy,.start{border-radius:50px;padding:0 23px;gap:10px;background:var(--ink);color:white;font-weight:550;transition:transform .2s,background .2s}
-.copy:hover,.start:hover{transform:translateY(-2px)}
-a:hover,summary:hover{color:#ca2b09}
-#stage{position:relative;isolation:isolate;background:var(--paper);overflow:hidden;text-align:center;height:calc(100svh - var(--top));min-height:650px;max-height:1050px;--h:100%}
-.art{position:absolute;inset:0;z-index:-1;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:multiply;container-type:size;--size:min(48vw,100cqh);--offset:max(4vw,calc(19vw - var(--size)*.25))}
-.face{position:absolute;right:calc(50% + var(--offset));aspect-ratio:1;height:var(--size);background-size:200% 100%;background-position:left center;background-repeat:no-repeat;mask-image:linear-gradient(transparent,#000 13%,#000 88%,transparent);transition:transform .65s cubic-bezier(.22,.68,.28,1)}
-.face+.face{background-position:right center;right:auto;left:calc(50% + var(--offset))}
-#sound{position:absolute;left:50%;top:calc(50% + var(--size)*.15);width:calc(var(--offset)*2 + var(--size)*.63);transform:translate(-49%,-50%);color:var(--red);overflow:visible}
-.intro,.action{position:absolute;width:100%;left:0}
-.intro{top:calc(var(--h)*.30);transform:translateY(-50%)}
-h1,h2{font-size:clamp(48px,min(5.2vw,8vh),92px);line-height:1.11;letter-spacing:-.055em;font-weight:650}
-h1 span,h2 span{color:var(--red);position:absolute}
-.intro p{font-size:clamp(15px,1.22vw,21px);line-height:1.85;margin-top:24px;color:#494a4c}
-.action{top:calc(var(--h)*.84);transform:translateY(-50%);display:grid;justify-items:center;gap:12px}
-.start{height:56px;padding:0 31px;font-size:18px;background:#d8330e}
-.action p,.action a{font-size:14px;color:#525355}
-.action a{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
-.action a:hover{color:#ca2b09}
-.intro{pointer-events:none}
-#join{display:grid;grid-template-columns:36% 54%;justify-content:space-between;padding:9vw 10vw;background:#e7e8e5}
-h2{margin:25px 0;font-size:clamp(36px,5vw,72px)}
-#join p,#prompt,#address{color:#494a4c;line-height:1.9;margin:16px 0;overflow-wrap:anywhere}
-#prompt,#address{white-space:pre-wrap;user-select:text;-webkit-user-select:text}
-.guide{counter-reset:step;min-width:0}
-h3{font-size:clamp(23px,2vw,36px);letter-spacing:-.04em}
-h3:before{counter-increment:step;content:"0" counter(step);color:#c83211;font-size:16px;vertical-align:top;margin-right:16px}
-h3:not(:first-child){border-top:1px solid var(--line);margin-top:35px;padding-top:35px}
-.guide button{margin:10px 0 18px}
-summary{padding:10px 0}
-footer{justify-content:space-between}
-#feedback:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#202022;color:white;border-radius:16px;padding:14px 24px;width:max-content;max-width:92vw;pointer-events:none;box-shadow:0 5px 30px #0002}
-@media(max-width:1100px){
-:root{--top:76px}
-#stage{min-height:620px;max-height:790px}
-.face{right:56%}.face+.face{left:56%}
-#sound{width:calc(12vw + var(--size)*.63)}
+@font-face {
+  font-family: Tide;
+  src: url("./song-1.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
 }
-@media(max-width:800px){
-:root{--top:72px}
-header{justify-content:space-between}
-nav{font-size:13px;gap:4vw}
-.brand{font-size:22px;gap:5px}
-.brand img{width:34px}
-.brand b{font-size:16px}
-
-#stage{min-height:612px;max-height:860px;--h:100%}
-.intro{top:calc(var(--h)*.18)}
-h1{font-size:clamp(36px,10.7vw,54px)}
-.intro p{margin-top:14px;font-size:14px;line-height:1.7}
-.art{top:calc(var(--h)*.36);bottom:auto;height:calc(var(--h)*.40)}
-.art{--size:min(78vw,100cqh)}
-.face{right:53%}.face+.face{left:53%}
-#sound{width:calc(6vw + var(--size)*.63)}
-.action{top:calc(var(--h)*.89);gap:8px}
-.start{height:50px;font-size:16px}
-#join{display:block;padding:60px 7vw;font-size:15px}
-
-h2{font-size:36px}
-.guide{margin-top:44px}
-footer{font-size:12px}
+:root {
+  --ink: #121e2a;
+  --rust: #ae3715;
+  --edge: clamp(22px, 6vw, 140px);
+  color: var(--ink);
+  background: #f2f6fa;
+  font: 16px/1.8 "PingFang SC","Microsoft YaHei",sans-serif;
 }
-@media(max-width:355px){.brand b{display:none}footer{font-size:11px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* Feather the outward edge on short, wide screens. */
-.face{mask-image:linear-gradient(transparent,#000 13%,#000 88%,transparent),linear-gradient(to right,transparent,#000 16%);mask-composite:intersect}
-.face+.face{mask-image:linear-gradient(transparent,#000 13%,#000 88%,transparent),linear-gradient(to left,transparent,#000 16%)}
-@media(min-width:801px) and (max-width:920px){
-.intro p{font-size:13px}
-h1{font-size:42px}
-
+* { box-sizing: border-box }
+body,h1,h2,h3,p { margin: 0 }
+a,button,summary {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
 }
+a,button { display: inline-flex; align-items: center; min-height: 44px }
+button { padding: 0; border: 0; background: transparent }
+:focus-visible { outline: 3px solid #99401f; outline-offset: 4px }
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: #dde8f6;
+}
+.light {
+  position: absolute;
+  z-index: -1;
+  width: max(100%, 154svh);
+  height: 100%;
+  right: min(0px, calc((100% - 154svh)*.3));
+  bottom: 0;
+  transform-origin: 70% 52%;
+}
+picture,img { display: block }
+picture,.light img,.light::after { width: 100%; height: 100% }
+.light img { object-fit: cover; object-position: 70% 54% }
+.light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 14% 65% at 71% 57%,#ffcc83a6,transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+header,footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--edge);
+  font-size: 15px;
+  font-weight: 550;
+}
+header { position: absolute; inset: 3.6vh 0 auto; inset-block-start: 3.6svh }
+header a:last-child { gap: 10px; padding: 0 16px; border-radius: 44px; background: #f6faffdc }
+header span { font: 22px sans-serif }
+.brand { gap: 9px; font: bold 29px "Helvetica Neue",sans-serif; letter-spacing: -.04em }
+.brand b { font: 600 19px "PingFang SC","Microsoft YaHei",sans-serif }
+.intro { margin: auto 0 auto 9%; padding: 106px 0 70px }
+h1 {
+  font: 600 clamp(52px,min(5.6vw,9svh),96px)/1.22 Tide,"Songti SC",SimSun,serif;
+  letter-spacing: .025em;
+}
+h1 span { color: #d34a21 }
+.intro p { font-size: clamp(17px,1.33vw,22px); margin: 1.45em 0 1.9em; letter-spacing: .035em }
+.primary {
+  justify-content: center;
+  gap: 13px;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: .05em;
+  padding: 0 30px;
+  min-height: 58px;
+  border-radius: 60px;
+  background: var(--ink);
+  color: white;
+}
+#step { font-size: 14px; margin-top: 13px; color: #273648 }
+#join,footer { max-width: 1510px; margin: auto }
+#join { display: grid; grid-template-columns: 36% 1fr; gap: 13%; padding: clamp(64px,9vw,150px) 9% }
+h2,h3 { line-height: 1.4; text-wrap: balance }
+h2 { font-size: clamp(29px,3.1vw,50px) }
+h3 { font-size: 22px }
+h3:not(:first-child) { margin-top: 48px }
+#join p { color: #394857; margin-top: 1em; text-wrap: pretty }
+details { border-bottom: 1px solid #c7d1db }
+details:first-of-type { margin-top: 14px }
+summary { display: flex; align-items: center; justify-content: space-between; min-height: 58px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font: 24px sans-serif }
+details[open] summary::after { content: "−" }
+.source { white-space: pre-wrap; overflow-wrap: anywhere; scroll-margin-top: 85px; user-select: all; padding: 18px; background: white }
+#address { margin-top: 12px }
+.guide button { color: var(--rust); font-weight: 600; margin: 6px 0 }
+.guide [role=status]:not(:empty) { padding-bottom: 16px }
+footer { border-top: 1px solid #c7d1db; padding-block: 28px; flex-wrap: wrap; gap: 0 12px; font-size: 14px }
+@media (hover:hover) {
+  a:hover,summary:hover { color: var(--rust) }
+  .primary:hover { background: var(--rust) }
+}
+@media (max-aspect-ratio:6/5),(max-width:760px) {
+  .scene { align-items: start; min-height: max(100svh, 655px, 105vw) }
+  .light { right: 0; width: 100%; height: max(100%, min(118%, 260vw)); transform-origin: 50% 80% }
+  .light img { object-position: center bottom }
+  .light::after { background: radial-gradient(ellipse 22% 35% at 52% 80%,#ffcc83a6,transparent) }
+  header { inset-block-start: clamp(12px,2svh,28px) }
+  .brand { font-size: 23px; gap: 6px }
+  .brand img { width: 33px; height: auto }
+  .brand b { font-size: 16px }
+  header a:last-child { font-size: 14px; gap: 5px; background: none; padding: 0 }
+  .intro { margin: 0 auto; text-align: center; padding: clamp(78px,13svh,150px) 14px max(43svh,65vw) }
+  h1 { font-size: clamp(36px, min(9.45vw,5.8svh),66px); letter-spacing: .012em }
+  h1 br { display: none }
+  h1 span { display: inline-block; width: 0; position: relative; left: -.04em }
+  .intro p { font-size: clamp(16px,2.4vw,19px); margin: 1.2em 0 1.5em; line-height: 1.72 }
+  .primary { min-height: 52px; font-size: 16px; padding: 0 26px }
+  #step { font-size: 13px; margin-top: 10px }
+}
+@media (max-width:850px) {
+  #join { display: block; padding-inline: 7% }
+  .guide { margin-top: 42px }
+  footer { font-size: 13px }
+  footer a:nth-child(2) { order: 3; width: 100% }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .scene.lit .light::after { animation: glint 1550ms ease-in-out }
+  .primary { transition: background-color .28s }
+  @keyframes glint {
+    0% { opacity: 0; transform: translateX(-14%) }
+    45% { opacity: .68 }
+    100% { opacity: 0; transform: translateX(13%) }
+  }
+}
+@media (scripting:none) {
+  button,#step { display: none }
+}
+@media (min-aspect-ratio: 21/10) and (min-width:761px) {
+  .scene { min-height: 47vw }
+}
+@media (max-width: 350px) {
+  h1 { font-size: 9.35vw }
+}
+
+/*! Noto Serif SC
+Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/

@@ -1,63 +1,42 @@
-const $ = id => document.getElementById(id)
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const still = () => reduced.matches || navigator.hardwareConcurrency <= 2 || navigator.connection?.saveData
-
-// Draw two bundles of threads. Motion affects only the drawing.
-const sound = $('sound')
-const count = still() ? 14 : 28
-let lines = ''
-for (let i = 0; i < count; i++) {
-  const t = i / (count - 1)
-  const a = 2*t - 1
-  const amp = 38 * Math.sin(5*t)
-  const h = 61 + 12*a
-  const w = 64 + 10*a
-  const d = 31 + 12*a
-  const y = 90 + 4*a
-  const x = 242
-  lines += `<path d="M0 90 C48 ${90-amp} 95 ${90+amp*2} ${x-w} ${y}
-    C${x-w+d} ${y-h} ${x+w+d} ${y-h} ${x+w} ${y}
-    C${x+w-d} ${y+h} ${x-w-d+8} ${y+h} ${x-w+3} ${y+12}"/>`
+const scene = document.querySelector('.scene')
+const light = scene.querySelector('.light')
+const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+function illuminate() {
+  if (motion.matches && navigator.hardwareConcurrency > 2 && !navigator.connection?.saveData) {
+    scene.classList.add('lit')
+  }
 }
-sound.innerHTML = ['', 'translate(600 180) rotate(180)'].map(transform =>
-  `<g transform="${transform}" opacity=".86" stroke-width=".76"><g>${lines}</g><circle cy="90" r="4" fill="currentColor"/></g>`
-).join('')
+light.addEventListener('animationend', () => scene.classList.remove('lit'))
+scene.addEventListener('pointerdown', illuminate)
+document.querySelector('.primary').addEventListener('pointerenter', illuminate)
+window.addEventListener('scroll', illuminate, { once: true, passive: true })
 
-const fibers = sound.querySelectorAll('g g')
-function ripple(event) {
-  if (still() || !sound.animate) return
-  fibers.forEach((g,i)=>{
-    g.getAnimations().forEach(animation=>animation.cancel())
-    g.style.transformOrigin = '300px 90px'
-    g.animate([{transform:'scaleY(1)'},{transform:event?'scaleY(1.24)':'scaleY(1.09)'},{transform:'scaleY(1)'}],
-      {duration:(event ? 840 : 2300) + i*160, easing:'ease-in-out'})
+function clearFeedback() {
+  document.getElementById('step').textContent = '复制后，粘贴到和助手的对话里发送'
+  document.querySelectorAll('.guide [role=status]').forEach(node => { node.textContent = '' })
+}
+
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const source = document.getElementById(button.dataset.copy)
+    const status = button.nextElementSibling
+    clearFeedback()
+    try {
+      await navigator.clipboard.writeText(source.textContent)
+      status.textContent = source.id === 'address'
+        ? '地址已复制，请粘贴到助手的设置里。'
+        : '已复制，请粘贴到和助手的对话里发送。'
+    } catch {
+      source.closest('details').open = true
+      source.focus({ preventScroll: true })
+      source.scrollIntoView({ block: 'start' })
+      const range = document.createRange()
+      range.selectNodeContents(source)
+      const selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      source.previousElementSibling.textContent =
+        '没能自动复制。请长按选中的文字，或用键盘复制。'
+    }
   })
 }
-ripple()
-const art = document.querySelector('.art')
-art.addEventListener('pointerenter',ripple)
-art.addEventListener('pointerdown',ripple)
-
-let timer
-document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=>{
-  const source = $(button.dataset.copy)
-  const toast = $('feedback')
-  clearTimeout(timer)
-  try {
-    await navigator.clipboard.writeText(source.textContent)
-    toast.textContent = source.id==='prompt'
-      ? '已复制。粘贴到助手的对话框里发送。'
-      : '地址已复制。请粘贴到助手设置里的地址栏。'
-  } catch {
-    source.closest('details').open = true
-    source.focus()
-    source.scrollIntoView({block:'center'})
-    const range = document.createRange()
-    range.selectNodeContents(source)
-    const selection = window.getSelection()
-    selection.removeAllRanges()
-    selection.addRange(range)
-    toast.textContent = '没能自动复制。请长按选中的文字，或用键盘复制。'
-  }
-  timer = setTimeout(()=>toast.textContent='',5500)
-})
