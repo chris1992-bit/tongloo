@@ -8,3 +8,9 @@
 2. 审查 git diff --cached、git ls-files 和待发布历史。检查授权材料、个人路径、标识、内部域名、截图、构建产物和许可证。发现隐私数据立即停发。
 3. 从全新克隆运行 README、测试和本地站点，核对公开地址、移动端、键盘、复制成功与拒绝权限回退。更新变更记录和版本。检查 CI 后创建对应版本标签和中文 Release。
 4. 官网仅发布 site/ 内的静态资源。仓库 Pages 使用 GitHub Actions。修改页面后用 python3 -m http.server 8000 --bind 127.0.0.1 -d site 预览，路径使用相对地址。禁止在这里放入后台部署配置或凭据。
+
+## 官网更新
+
+[正式站](https://tongloo.com/) 和 [Pages 备用站](https://chris1992-bit.github.io/tongloo/) 共用同一份页面。更新资源时同步修改 HTML 中的版本参数，保留正式站 canonical 和备案链接。Pages 工作流只更新备用站。
+
+正式站由维护者单独发布。从审核过的提交执行 `git archive --format=tar HEAD:site index.html app.js style.css mark.svg > ../site.tar`。将这四个文件解包到独立版本目录，保留上一版和站点配置，验证后原子切换静态目录链接。保持后端代理和 MCP 地址不变。检查 HTTP 和 www 跳转、HTTPS、首页和资源内容、桌面及手机复制，再核对独立接口。失败时将链接切回上一版，若调整过配置则恢复备份并校验后平滑重载。

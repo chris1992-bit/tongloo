@@ -1,6 +1,6 @@
 # tongloo同路
 
-[打开官网，复制 AI 接入提示词](https://chris1992-bit.github.io/tongloo/) · [查看版本](https://github.com/chris1992-bit/tongloo/releases)
+[打开官网，复制 AI 接入提示词](https://tongloo.com/) · [备用入口](https://chris1992-bit.github.io/tongloo/) · [查看版本](https://github.com/chris1992-bit/tongloo/releases)
 
 你只管说想做什么，AI 帮你找到同路人。让刚好顺路、曾经做过或能互相帮助的人，在双方同意后建立连接。
 
