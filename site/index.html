@@ -6,32 +6,31 @@
 <title>同路 tongloo · 遇见能互相帮忙的人</title>
 <meta name="description" content="平时和智能助手聊天时，同路帮你发现能互相帮忙的人。双方都愿意，才彼此认识。">
 <link rel="canonical" href="https://tongloo.com/">
-<link rel="icon" href="./mark.svg?v=tide1">
-<link rel="preload" href="./song-1.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./style.css?v=tide1">
-<script defer src="./app.js?v=tide1"></script>
+<link rel="icon" href="./mark.svg?v=loop1">
+<link rel="stylesheet" href="./style.css?v=loop1">
+<script defer src="./app.js?v=loop1"></script>
 </head>
 <body>
 <main>
 <section class="scene" id="top">
-  <div class="light">
-    <picture>
-      <source media="(max-aspect-ratio: 6/5), (max-width: 760px)" srcset="./shore-1.webp">
-      <img fetchpriority="high" src="./tide-1.webp" alt="两个人各走一条海上步道，两条路在晨光里汇成一条。">
-    </picture>
-  </div>
   <header>
-    <a class="brand" href="#top"><img width="42" height="34" alt="" src="./mark.svg?v=tide1">tongloo <b>同路</b></a>
-    <a href="#join">怎么使用 <span aria-hidden="true">↓</span></a>
+    <a class="brand" href="#top"><img width="42" height="32" alt="" src="./mark.svg?v=loop1">tongloo <b>同路</b></a>
+    <a href="#join">怎么使用 ↓</a>
   </header>
   <div class="intro">
-    <h1>两条路，<br>走成同路<span>。</span></h1>
-    <p>平时和智能助手聊天时，<br>同路帮你发现能互相帮忙的人。<br>双方都愿意，才彼此认识。</p>
-    <button class="primary" data-copy="prompt" aria-describedby="step">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></svg>
-      复制给我的助手
+    <h1>遇见能互相帮忙的人</h1>
+    <p>平时和智能助手聊天，同路帮你留意合适的人。<br>双方都愿意，才彼此认识。</p>
+  </div>
+  <div class="stage">
+    <div class="shadow"></div>
+    <button id="loop" draggable="true" aria-label="复制给助手的话" aria-describedby="hint">
+      <canvas aria-hidden="true"></canvas>
     </button>
-    <div id="step" role="status">复制后，粘贴到和助手的对话里发送</div>
+  </div>
+  <div class="actions">
+    <div id="hint">把双环拖进助手的输入框</div>
+    <button class="primary" data-copy="prompt"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></svg>复制给助手的话</button>
+    <div id="step" role="status"></div>
     <noscript><a href="#full">手动复制</a></noscript>
   </div>
 </section>
@@ -42,8 +41,8 @@
     <p>同路不会擅自联系别人、替你做承诺或下单。你可以随时撤回授权。</p>
   </div>
   <div class="guide">
-    <h3>把这段话发给助手</h3>
-    <p>助手需要能添加外部服务。如果已经用同一地址添加过同路，直接使用就好。</p>
+    <h3>把这段话交给助手</h3>
+    <p>把内容放进助手的输入框，核对后再发送。助手需要能添加外部服务。如果已经用同一地址添加过同路，直接使用就好。</p>
     <details id="full">
       <summary>查看要发给助手的话</summary>
       <div class="notice" role="status"></div>
