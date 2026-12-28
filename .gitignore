@@ -1,0 +1,11 @@
+.*
+!.github/
+!.gitignore
+*.db*
+*.sqlite*
+*.egg-info/
+__pycache__/
+*.pyc
+build/
+dist/
+*.log
