@@ -15,7 +15,7 @@ async function copy(value,notice){
  clear()
  try{
   await navigator.clipboard.writeText(value)
-  notice.textContent=value===message?'已复制。粘贴到正在聊的对话里，核对后发送。':'地址已复制，请粘贴到设置里。'
+  notice.textContent=value===message?'已复制。请粘贴给你常用的 AI，核对后发送。':'地址已复制，请粘贴到设置里。'
  }catch{manual(value)}
 }
 for(const b of document.querySelectorAll('[data-copy]')){

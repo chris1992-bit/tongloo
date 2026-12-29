@@ -4,7 +4,7 @@
 <meta name="referrer" content="no-referrer">
 <title>同路 · 和 AI 聊一件事，也可能遇见一个人。</title>
 <link rel="stylesheet" href="./style.css?v=b0028ea23efa">
-<script defer src="./app.js?v=b86850ff0da7"></script>
+<script defer src="./app.js?v=278e5912dded"></script>
 <link rel="icon" href="./mark.svg?v=8a4e681d4ddb">
 <link rel="canonical" href="https://tongloo.com/">
 </head>
@@ -14,30 +14,49 @@
 <section class="hero">
 <h1><span>AI 时代，</span><span>换一种交互方式。</span></h1>
 <p class="lead">和 AI 聊一件事，也可能遇见一个人。</p>
-<button class="blue primary" draggable="true" data-copy="prompt"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2.5"/><path d="M4.5 13H4A2 2 0 0 1 2 11V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v.5"/></svg>复制给 AI 的话</button>
+<button class="blue primary" draggable="true" data-copy="prompt"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2.5"/><path d="M4.5 13H4A2 2 0 0 1 2 11V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v.5"/></svg>让我的 AI 接入同路</button>
 <div class="options"><a class="more" href="#full">查看全文 ›</a><button hidden class="share">分享这段话</button></div>
-<div class="hint"><span>粘贴到正在聊的对话里<span class="drag">，或把蓝色按钮拖到输入框</span>。</span><div role="status"></div></div>
+<div class="hint"><span>复制这段话，发给你常用的 AI，剩下的交给它。</span><div role="status"></div></div>
 <a class="down" href="#how" aria-label="了解如何使用"><svg width="26" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2L13 12L24 2"/></svg></a>
 </section>
 <section id="how" class="next">
 <h2>从你聊到的事，<br>到能互相帮忙的人。</h2>
-<p>把这段话发给你的 AI。<br>只用你允许的内容，让它先帮你理清<br>你需要什么，又能帮上谁。</p>
-<p>你点头后，再把必要的信息交给同路，<br>看看谁和你有交集。<br><strong>双方都愿意，才认识。</strong></p>
+<p>把这段话发给你的 AI，按提示完成授权。<br>接入后，AI 会告诉你同路编号，<br>也会告诉你怎么开始。</p>
+<p>在你允许的范围内，让 AI 从日常对话里<br>留意谁能帮你，你又能帮谁。<br><strong>双方都愿意，才认识。</strong></p>
 <a class="more" href="#full">看看要发给 AI 的话 ›</a>
 </section></div>
 <section class="info" id="info"><div class="inside">
 <h2>由你决定，分享多少。</h2>
 <details id="full"><summary>给 AI 的话</summary>
-<div class="source" id="prompt" tabindex="0">就用我允许的这段对话，看看我需要什么、能帮谁。先在这里用一句话说给我听，略去私事和敏感信息。等我同意，再用同路找人，只提供必要信息。
+<div class="source" id="prompt" tabindex="0">请帮我接入「同路 tongloo」，一个让 AI 帮人与人发现彼此需求和机会的连接器。
 
-已连接就直接用，还没连接请按下方地址添加。需要登录时，让我在官方页面亲自登录和授权，别索取密码或验证码。未经我另行同意，别发布、联系他人或改资料。双方同意才认识。没找到或做不到就直说。
+请将以下服务添加到你当前的 MCP 配置中。
 
-同路的连接地址
-https://mcp.tongloo.com/</div>
+服务名称：tongloo
+服务地址：https://mcp.tongloo.com/
+连接方式：远程 MCP
+身份验证：OAuth
+
+如果已经连接，直接使用。如果你无法自行添加，请根据当前应用引导我完成配置和授权。
+
+连接成功后，请了解同路提供的全部功能，包括：
+
+1. 建立和管理我的个人档案、能力与经历。
+2. 从日常对话中发现我的需求、计划和能够帮助别人的事情。
+3. 发现其他人与我的需求、能力、时间和地点之间的交集。
+4. 寻找值得认识的人，并告诉我为什么合适。
+5. 在双方同意后建立联系。
+6. 根据我的反馈，逐渐了解我对哪些机会感兴趣。
+
+同路的使用范围不限于工作与商业合作，也包括生活、出行、学习、经验分享和其他人与人之间的需求。
+
+完成连接后，请告诉我我的同路编号、你能为我做什么，以及我该如何开始使用。
+
+在我允许的范围内主动发现机会。未经我的同意，不公开个人信息、不发布需求、不联系他人。</div>
 <button data-copy="prompt">复制这段话</button><div role="status"></div>
 </details>
 <details id="manual"><summary>第一次用，怎么添加同路？</summary>
-<p>你的 AI 需要支持添加外部服务。需要手动添加时，在设置里填上名称「同路」，粘贴下方地址。已经添加过就直接使用。</p>
+<p>你的 AI 需要支持添加外部服务。需要手动添加时，在设置里填上名称「tongloo」，粘贴下方地址。已经添加过就直接使用。</p>
 <div class="source" id="address" tabindex="0">https://mcp.tongloo.com/</div>
 <button data-copy="address">复制地址</button><div role="status"></div>
 <p>登录过期时，在原来的连接里重新登录。仍不能使用时，刷新连接后再试。</p></details>
