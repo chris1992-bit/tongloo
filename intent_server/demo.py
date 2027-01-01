@@ -19,7 +19,7 @@ def run():
         ref="example01",
         days=7,
         confirmed=True,
-        kind="已解决",
+        kind="供给",
         summary="多渠道订单归一化与对账",
     )
     provider("sync_summary", source)

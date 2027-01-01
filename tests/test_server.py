@@ -14,6 +14,14 @@ def svc():
 
 
 def call(s, n, a, u="alice"):
+    if n in {
+        "upsert_profile",
+        "request_connection",
+        "respond_connection",
+        "publish_intent",
+        "create_intent",
+    }:
+        a = dict(a, confirmed=True)
     return json.loads(
         handle_rpc(
             s,
@@ -127,7 +135,7 @@ def test_schema_unknown_idempotency_resources_export_and_empty_match():
         "alice",
     )
     assert bad["error"]["code"] == -32602
-    args = {"name": "Python", "idempotency_key": "same"}
+    args = {"name": "Python", "confirmed": True, "idempotency_key": "same"}
     first = json.loads(
         handle_rpc(
             s,
@@ -233,7 +241,7 @@ def test_public_intents_are_normalized_and_merged_per_user():
     )
 
 
-def test_public_duplicate_history_is_retracted_without_cross_user_or_private_merge():
+def test_public_duplicate_history_is_preserved_without_cross_user_or_private_merge():
     s = svc()
     first = call(
         s,
@@ -241,6 +249,8 @@ def test_public_duplicate_history_is_retracted_without_cross_user_or_private_mer
         {"kind": "collaboration", "statement": "same intent", "visibility": "network"},
         "alice",
     )
+    # Pre-upgrade duplicate. Existing entries must not be silently retired.
+    s.db.execute("DROP TRIGGER listed_insert")
     duplicate_id = "old-duplicate"
     s.db.execute(
         "INSERT INTO intents VALUES (?,?,?,?,?,?,?)",
@@ -266,7 +276,7 @@ def test_public_duplicate_history_is_retracted_without_cross_user_or_private_mer
         {"kind": "collaboration", "statement": "same intent", "visibility": "private"},
         "alice",
     )
-    # Any later public publish triggers cleanup of the historical duplicate.
+    # Repeating a publish must not change historical records.
     merged = call(
         s,
         "publish_intent",
@@ -284,7 +294,7 @@ def test_public_duplicate_history_is_retracted_without_cross_user_or_private_mer
     assert private["id"] != first["id"] and private["visibility"] == "private"
     assert (
         statuses[duplicate_id] == "active"
-        and statuses[first["id"]] == "retracted"
+        and statuses[first["id"]] == "active"
         and merged["id"] == duplicate_id
     )
 
@@ -326,7 +336,7 @@ def test_legacy_public_intent_remains_matchable():
     assert len(call(s, "find_matches", {"query": "legacy"}, "alice")["items"]) == 1
 
 
-def test_legacy_public_empty_canonical_is_backfilled_before_dedupe():
+def test_legacy_public_empty_canonical_is_matched_without_rewriting_history():
     s = svc()
     old_id = "legacy-public"
     s.db._conn.execute(
@@ -359,11 +369,7 @@ def test_legacy_public_empty_canonical_is_backfilled_before_dedupe():
     )
     assert result["deduplicated"] is True and result["id"] == old_id
     assert len([r for r in rows if r["status"] == "active"]) == 1
-    assert (
-        rows[0]["visibility"] == "network"
-        and rows[0]["canonical_statement"] == "same legacy intent"
-        and rows[0]["kind"] == "collaboration"
-    )
+    assert rows[0]["visibility"] == "public" and rows[0]["kind"] == "Collaboration"
 
 
 def test_concurrent_public_publish_keeps_one_active_canonical():
@@ -398,7 +404,7 @@ def test_concurrent_public_publish_keeps_one_active_canonical():
             results = list(pool.map(publish, range(10)))
         service = IntentService(Database(f"sqlite:///{db_path}"))
         active = service.db.query(
-            "SELECT * FROM intents WHERE user_id=? AND visibility='network' AND status='active'",
+            "SELECT * FROM intents WHERE user_id=? AND visibility IN ('network','public') AND status='active'",
             ("alice",),
         )
         assert (

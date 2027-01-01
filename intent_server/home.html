@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>我的同路</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fbfcfe;
+        --ink: #10243b;
+        --sub: #4e6278;
+        --line: #d8e3ef;
+        --blue: #0759bb;
+        --chip: #e8f2ff;
+        --sky: #d9ecff;
+        --panel: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #121c29;
+          --ink: #eef6ff;
+          --sub: #b4c4d8;
+          --line: #334559;
+          --blue: #97caff;
+          --chip: #1a3653;
+          --sky: #203956;
+          --panel: #162335;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #121c29;
+        --ink: #eef6ff;
+        --sub: #b4c4d8;
+        --line: #334559;
+        --blue: #97caff;
+        --chip: #1a3653;
+        --sky: #203956;
+        --panel: #162335;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.55 "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 720px;
+        margin: auto;
+        padding: 0 clamp(13px, 4vw, 30px) 14px;
+      }
+      header {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 20px clamp(13px, 4vw, 30px) 12px;
+        background: linear-gradient(162deg, var(--sky), var(--bg) 75%);
+        max-width: 720px;
+        margin: auto;
+      }
+      header svg {
+        position: absolute;
+        right: 0;
+        top: 1px;
+        height: 132px;
+        width: min(39%, 200px);
+        z-index: -1;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 22px;
+        line-height: 1.35;
+        letter-spacing: 0.04em;
+      }
+      h1 span {
+        font-size: 12px;
+        color: var(--blue);
+        font-weight: 550;
+        letter-spacing: 0.06em;
+      }
+      #number {
+        font-size: 16px;
+        letter-spacing: 0.09em;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        margin: 5px 0;
+      }
+      #quota,
+      .quiet,
+      small {
+        font-size: 13px;
+        color: var(--sub);
+      }
+      #quota {
+        margin: 0 0 7px;
+      }
+      #meter {
+        display: flex;
+        gap: 4px;
+        width: min(146px, 56%);
+      }
+      #meter i {
+        height: 4px;
+        background: var(--line);
+        border-radius: 8px;
+        flex: 1;
+      }
+      #meter i.used {
+        background: var(--blue);
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: inherit;
+        border-radius: 12px;
+        min-height: 39px;
+        padding: 8px 12px;
+        max-width: 100%;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 550;
+        color: var(--blue);
+      }
+      button:hover {
+        background: var(--chip);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button.primary {
+        background: #075ecb;
+        border-color: #075ecb;
+        color: white;
+      }
+      button.primary:hover {
+        background: #004da9;
+      }
+      :focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: wait;
+      }
+      button.link {
+        border: 0;
+        background: transparent;
+        padding-inline: 5px;
+      }
+      button.link:hover {
+        text-decoration: underline;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      #lead {
+        margin: 5px 0 15px;
+      }
+      #lead .primary {
+        flex: 1;
+      }
+      details {
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        list-style: none;
+        min-height: 52px;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 10px 1px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary small {
+        font-weight: 400;
+        margin-left: auto;
+        text-align: right;
+      }
+      summary:after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        flex: none;
+        border: solid var(--sub);
+        border-width: 0 1.6px 1.6px 0;
+        transform: rotate(-45deg);
+        margin: 0 5px;
+      }
+      details[open] > summary:after {
+        transform: rotate(45deg);
+      }
+      details > div {
+        padding: 0 0 13px;
+      }
+      article {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      article:last-child {
+        border-bottom: none;
+      }
+      article p {
+        margin: 4px 0;
+        white-space: pre-line;
+      }
+      h2 {
+        font-size: 17px;
+        margin-bottom: 8px;
+      }
+      #panel:not(:empty) {
+        padding: 15px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        margin-bottom: 14px;
+        box-shadow: 0 8px 26px #1253a00a;
+      }
+      label {
+        display: block;
+        margin: 9px 0;
+      }
+      label input,
+      label select,
+      label textarea {
+        display: block;
+        margin-top: 4px;
+        width: 100%;
+      }
+      input,
+      select,
+      textarea {
+        font-size: 16px;
+      }
+      textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      #notice:not(:empty) {
+        color: var(--blue);
+        padding: 6px 0 10px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 7px;
+      }
+      footer button {
+        flex: none;
+      }
+      @media (max-width: 315px) {
+        header svg {
+          width: 34%;
+        }
+        #quota {
+          max-width: 63%;
+        }
+        summary {
+          font-size: 15px;
+        }
+        summary small {
+          font-size: 12px;
+        }
+        .row {
+          gap: 5px;
+        }
+        button {
+          padding-inline: 8px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        details[open] > div,
+        #panel:not(:empty) {
+          animation: in 0.2s ease-out;
+        }
+        @keyframes in {
+          from {
+            opacity: 0;
+            transform: translateY(3px);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg aria-hidden="true" viewBox="0 0 208 154" fill="none">
+        <defs>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".33">
+            <stop stop-color="#96D7FF" stop-opacity=".05" />
+            <stop offset=".46" stop-color="#e1f6ff" stop-opacity=".48" />
+            <stop offset=".73" stop-color="#67b7f5" stop-opacity=".48" />
+            <stop offset=".91" stop-color="#3988df" stop-opacity=".74" />
+            <stop offset="1" stop-color="#c6f1ff" />
+          </linearGradient>
+          <linearGradient id="edge">
+            <stop stop-color="#b5e4ff" stop-opacity=".02" />
+            <stop offset="1" stop-color="#086fce" stop-opacity=".78" />
+          </linearGradient>
+          <radialGradient id="light">
+            <stop stop-color="#fff" stop-opacity=".6" />
+            <stop offset=".7" stop-color="#fff" stop-opacity=".28" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </radialGradient>
+          <g id="face">
+            <path
+              d="M3 76C-9 14 65-7 80 38Q84 47 82 54Q81 58 94 70Q98 76 87 77Q84 78 88 84Q88 86 83 87Q88 92 81 94C83 103 79 107 64 104Q53 105 51 131L3 151Q26 102 3 76Z"
+              fill="url(#glass)"
+              stroke="url(#edge)"
+              stroke-width="1.3"
+            />
+            <path
+              d="M8 74C5 21 59-5 78 38C85 56 73 49 90 71M80 49Q57 30 20 55M85 75Q49 76 35 107M83 87Q66 82 47 97M79 100Q53 92 44 127"
+              stroke="white"
+              opacity=".75"
+            />
+            <path
+              d="M6 80C-10 3 71-3 78 46Q69 56 85 71C72 68 52 74 34 95"
+              stroke="url(#edge)"
+              stroke-width="2.1"
+            />
+          </g>
+        </defs>
+        <use href="#face" />
+        <use href="#face" transform="translate(208 0) scale(-1 1)" />
+        <ellipse cx="104" cy="69" rx="28" ry="60" fill="url(#light)" />
+      </svg>
+      <h1>我的同路 <span>tongloo</span></h1>
+      <div id="number"></div>
+      <div id="quota"></div>
+      <div id="meter" aria-hidden="true"></div>
+    </header>
+    <main>
+      <div id="notice" role="status" aria-live="polite">正在打开我的同路…</div>
+      <div class="row" id="lead"></div>
+      <div id="panel" tabindex="-1"></div>
+      <div id="sections"></div>
+      <footer>
+        <small>双方都愿意，才彼此认识。</small><button class="link" id="refresh">刷新</button>
+      </footer>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        panel = $("panel");
+      const pending = new Map();
+      let seq = 0,
+        state,
+        busy = false,
+        selectedDraft,
+        renew;
+      function send(message) {
+        window.parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+      }
+      function rpc(method, params) {
+        const id = ++seq;
+        return new Promise((resolve, reject) => {
+          const timer = setTimeout(() => {
+            pending.delete(id);
+            reject(Error("未收到结果，请先刷新查看。"));
+          }, 20000);
+          pending.set(id, { resolve, reject, timer });
+          send({ id, method, params });
+        });
+      }
+      function theme(ctx) {
+        if (ctx?.theme) document.documentElement.dataset.theme = ctx.theme;
+      }
+      function unpack(result) {
+        if (result?.isError) throw Error("没有完成，请刷新后再试。");
+        if (result?.structuredContent) return result.structuredContent;
+        try {
+          return JSON.parse(result.content[0].text);
+        } catch {
+          throw Error("请刷新查看，或在对话里继续。");
+        }
+      }
+      window.addEventListener("message", (e) => {
+        if (e.source !== parent || e.data?.jsonrpc !== "2.0") return;
+        const { id, result, error, method, params } = e.data;
+        if (method === "ui/notifications/tool-result") {
+          try {
+            const s = unpack(params);
+            if (s.version === 1) show(s);
+          } catch {
+            if (!state) refresh();
+          }
+        } else if (method === "ui/notifications/host-context-changed") theme(params);
+        else if (method === "ui/resource-teardown" || method === "ping")
+          send({ id, result: {} });
+        else if (pending.has(id)) {
+          const p = pending.get(id);
+          clearTimeout(p.timer);
+          pending.delete(id);
+          if (error)
+            p.reject(
+              Error(
+                /^[一-龥。，、]+$/.test(error.message)
+                  ? error.message
+                  : "操作没有完成，请刷新查看。",
+              ),
+            );
+          else p.resolve(result);
+        }
+      });
+      function el(tag, text, cls) {
+        const n = document.createElement(tag);
+        if (text !== undefined) n.textContent = text;
+        if (cls) n.className = cls;
+        return n;
+      }
+      function btn(label, fn, cls) {
+        const b = el("button", label, cls);
+        b.type = "button";
+        b.onclick = () => {
+          if (!busy) fn();
+        };
+        return b;
+      }
+      function row(...nodes) {
+        const r = el("div", undefined, "row");
+        r.append(...nodes);
+        return r;
+      }
+      const hint = (t) => el("p", t, "quiet");
+      function info(t) {
+        $("notice").textContent = t;
+      }
+      function field(title, kind = "input", value = "", options = []) {
+        const l = el("label", title),
+          f = el(kind);
+        options.forEach((t) => f.append(el("option", t)));
+        f.value = value;
+        l.append(f);
+        return [l, f];
+      }
+      function open(title, ...children) {
+        panel.replaceChildren(el("h2", title), ...children);
+        $("lead").hidden = true;
+        $("lead").style.display = "none";
+        panel.focus();
+      }
+      function closePanel(focus = true) {
+        panel.replaceChildren();
+        selectedDraft = undefined;
+        $("lead").hidden = false;
+        $("lead").style.display = "";
+        if (focus) $("lead").querySelector("button")?.focus({ preventScroll: true });
+      }
+      function cancel() {
+        closePanel();
+        info("已取消。");
+      }
+      function confirmStep(title, body, label, fn, back = cancel) {
+        open(title, el("p", body), row(btn(label, fn, "primary"), btn("取消", back, "link")));
+      }
+      async function run(name, args = {}, success = show) {
+        if (busy) return;
+        busy = true;
+        info("正在查看…");
+        document.querySelector("main").setAttribute("aria-busy", "true");
+        try {
+          const call = async (n, a) =>
+            unpack(await rpc("tools/call", { name: n, arguments: a }));
+          const data = await call(name, args);
+          info("");
+          await success(data, call);
+        } catch (e) {
+          info(e.message);
+        } finally {
+          busy = false;
+          document.querySelector("main").removeAttribute("aria-busy");
+        }
+      }
+      function refresh() {
+        run("open_tongloo");
+      }
+      $("refresh").onclick = refresh;
+      function update(name, args, message, check = () => true) {
+        run(name, { ...args, confirmed: true }, async (data, call) => {
+          if (!check(data)) throw Error("内容或邀请已变，请刷新再看。");
+          const s = data.version === 1 ? data : await call("open_tongloo", {});
+          show(s);
+          info(data.version === 1 ? s.text.split("\n")[0] : message);
+        });
+      }
+      function ref(r) {
+        return { target_id: r.id, revision: r.revision };
+      }
+      function requestId() {
+        return Array.from(crypto.getRandomValues(new Uint32Array(4))).join("_");
+      }
+      function retire(r, action, label) {
+        const args = {
+          action,
+          request_id: requestId(),
+          ...(action === "discard" ? { draft_id: r.id, draft_revision: r.revision } : ref(r)),
+        };
+        confirmStep(label + "这条内容？", r.statement, "确认" + label, () =>
+          update("manage_listing", args),
+        );
+      }
+      function edit(kind = "需求", text = "", days = 7, draft) {
+        selectedDraft = draft;
+        const [kl, k] = field("放在哪里", "select", kind, ["需求", "服务", "商品"]);
+        const [tl, t] = field("用一句话说清楚", "textarea", text);
+        t.maxLength = 180;
+        const [dl, d] = field("想展示几天（1 至 90 天）", "input", days);
+        d.type = "number";
+        d.min = 1;
+        d.max = 90;
+        d.required = true;
+        function preview() {
+          if (!t.value.trim()) {
+            t.focus();
+            return;
+          }
+          if (!d.reportValidity()) return;
+          run(
+            "preview_note",
+            { kind: k.value, statement: t.value.trim(), days: Number(d.value) },
+            (s) => {
+              const dr = selectedDraft;
+              show(s, dr);
+            },
+          );
+        }
+        open(
+          "先写给自己看",
+          kl,
+          tl,
+          dl,
+          hint("不要写联系方式或聊天原文。只有你确认后才会展示。"),
+          row(btn("预览", preview, "primary"), btn("取消", cancel, "link")),
+        );
+        t.focus();
+      }
+      function review(p, dr) {
+        const live = state.sections
+          .slice(1, 3)
+          .flatMap((x) => x.items)
+          .filter((r) => r.shared);
+        const data = {
+          request_id: p.request_id,
+          statement: p.statement,
+          kind: p.kind,
+          days: p.days,
+          ...(dr ? { draft_id: dr.id, draft_revision: dr.revision } : {}),
+        };
+        const save = () => update("manage_listing", { ...data, action: "save" });
+        const publish = (r) => {
+          const args = {
+            ...data,
+            action: r ? "replace" : "publish",
+            keep_separate: !!p.similar,
+            ...(r ? ref(r) : {}),
+          };
+          confirmStep(
+            r ? "换掉选中的内容？" : "展示给其他人？",
+            (r ? "将停止展示「" + r.statement + "」，改为" : "") +
+              "展示「" +
+              p.statement +
+              "」" +
+              p.days +
+              " 天。其他人能找到这句话。",
+            r ? "确认替换" : "确认展示",
+            () => update("manage_listing", args),
+            () => review(p, dr),
+          );
+        };
+        const controls = row(
+          btn(dr ? "保存修改" : "存为草稿", save),
+          btn("修改", () => edit(p.kind, p.statement, p.days, dr), "link"),
+          btn("忽略", cancel, "link"),
+        );
+        if (!p.duplicate && state.quota.remaining)
+          controls.prepend(
+            btn(p.similar ? "分开展示" : "准备展示", () => publish(), "primary"),
+          );
+        open(
+          "仅你可见 · " + p.kind,
+          el("p", p.statement),
+          hint(dr ? "尚未更改草稿。" : "还没保存或展示。"),
+          controls,
+        );
+        if (p.duplicate) {
+          panel.append(hint("已经展示过这句话了。"));
+          return;
+        }
+        if (!state.quota.remaining || p.similar) {
+          const x = live.find((r) => r.id === p.suggestion?.id);
+          panel.append(el("h2", state.quota.remaining ? "已有相似内容" : "五条都在展示中"));
+          if (x)
+            panel.append(hint("可考虑换掉「" + x.statement + "」。" + p.suggestion.reason));
+          for (const r of live)
+            panel.append(row(btn("换掉「" + r.statement + "」", () => publish(r))));
+        }
+      }
+      function search() {
+        const [l, t] = field("输入关键词"),
+          [d, k] = field("想找什么", "select", "都看看", [
+            "都看看",
+            "别人能提供的",
+            "别人需要的",
+          ]);
+        t.maxLength = 40;
+        const go = () => {
+          if (t.value.trim())
+            run("search_tongloo", {
+              query: t.value.trim(),
+              area: ["any", "offer", "need"][k.selectedIndex],
+            });
+          else t.focus();
+        };
+        t.onkeydown = (e) => {
+          if (e.key === "Enter" && !e.isComposing) go();
+        };
+        open(
+          "值得认识",
+          l,
+          d,
+          hint("只查别人正在展示的内容。关键词不公开，也不会发出邀请。"),
+          row(btn("开始查找", go, "primary"), btn("取消", cancel, "link")),
+        );
+        t.focus();
+      }
+      function profile(s) {
+        const props = [
+          ["display_name", "怎么称呼你", 120],
+          ["bio", "关于你", 2000],
+          ["location", "常住地", 200],
+          ["availability", "方便的时间", 200],
+        ];
+        const fields = props.map(([key, title, len]) => {
+          const pair = field(
+            title,
+            key === "bio" ? "textarea" : "input",
+            s.profile[key] || "",
+          );
+          pair[1].maxLength = len;
+          return pair;
+        });
+        const submit = () => {
+          const data = Object.fromEntries(props.map(([key], i) => [key, fields[i][1].value]));
+          if (!data.display_name.trim()) {
+            fields[0][1].focus();
+            return;
+          }
+          confirmStep(
+            "确认修改资料？",
+            props.map(([key, title]) => title + " · " + (data[key] || "未填写")).join("　"),
+            "确认修改",
+            () => update("update_profile", data, "资料已更新。"),
+          );
+        };
+        open(
+          "我的资料",
+          ...fields.map((p) => p[0]),
+          row(btn("核对修改", submit, "primary"), btn("取消", cancel, "link")),
+        );
+      }
+      function add(isSkill) {
+        const [l, t] = field(isSkill ? "擅长的事" : "经历名称");
+        t.maxLength = 120;
+        const go = () => {
+          if (!t.value.trim()) {
+            t.focus();
+            return;
+          }
+          confirmStep("存到我的资料？", t.value + " · 仅自己可见", "确认保存", () =>
+            update(
+              isSkill ? "add_capability" : "add_project_experience",
+              isSkill ? { name: t.value } : { title: t.value },
+              "已存入资料。",
+            ),
+          );
+        };
+        open(
+          isSkill ? "添加能力" : "添加经历",
+          l,
+          row(btn("核对内容", go, "primary"), btn("取消", cancel, "link")),
+        );
+        t.focus();
+      }
+      const expires = (t) =>
+        t
+          ? new Date(t * 1000).toLocaleString("zh-CN", {
+              month: "numeric",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            }) + " 到期"
+          : "未设期限";
+      function describe(r) {
+        const box = el("article");
+        box.append(el("p", r.statement));
+        if (r.area === "personal") return box;
+        box.prepend(
+          hint(
+            (r.area === "need" ? "需求" : r.kind === "商品" ? "商品" : "服务") +
+              " · " +
+              (r.shared ? "展示中 · " + expires(r.until_s) : "私密草稿"),
+          ),
+        );
+        if (r.shared)
+          box.append(
+            row(
+              btn("撤回", () => retire(r, "withdraw", "撤回")),
+              btn("已完成", () => retire(r, "complete", "完成")),
+              btn("改内容或期限", () => revise(r), "link"),
+            ),
+          );
+        else
+          box.append(
+            row(
+              btn("查看草稿", () =>
+                edit(
+                  r.area === "need" ? "需求" : r.kind === "商品" ? "商品" : "服务",
+                  r.statement,
+                  7,
+                  r,
+                ),
+              ),
+              btn("忽略", () => retire(r, "discard", "忽略"), "link"),
+            ),
+          );
+        return box;
+      }
+      function revise(r) {
+        const [l, t] = field("要展示的内容", "textarea", r.statement),
+          [d, n] = field("从现在起展示几天（1 至 90 天）", "input", 7);
+        t.maxLength = 180;
+        n.type = "number";
+        n.min = 1;
+        n.max = 90;
+        n.required = true;
+        const go = () => {
+          if (!t.value.trim() || !n.reportValidity()) return;
+          const args = {
+            ...ref(r),
+            action: "replace",
+            request_id: requestId(),
+            kind: r.area === "need" ? "需求" : r.kind === "商品" ? "商品" : "服务",
+            statement: t.value.trim(),
+            days: Number(n.value),
+          };
+          confirmStep(
+            "确认更改展示？",
+            "将「" +
+              r.statement +
+              "」改为「" +
+              args.statement +
+              "」，展示 " +
+              args.days +
+              " 天。",
+            "确认更改",
+            () => update("manage_listing", args),
+          );
+        };
+        open(
+          "修改展示",
+          l,
+          d,
+          row(btn("核对内容", go, "primary"), btn("取消", cancel, "link")),
+        );
+      }
+      function people(s, body) {
+        const invite = (r) =>
+          confirmStep(
+            "邀请对方认识？",
+            "对方会看到你对「" + r.statement + "」感兴趣。双方同意后才认识。",
+            "确认邀请",
+            () =>
+              update(
+                "propose_connection",
+                { intent_id: r.id, relation: "供需", preview: false },
+                "已发出邀请，等待对方同意。",
+                (x) => x.items?.[0]?.state === "pending",
+              ),
+          );
+        const respond = (r, action, title) =>
+          confirmStep(title + "这次邀请？", r.statement, "确认" + title, () =>
+            update(
+              "respond_opportunity",
+              { proposal_id: r.id, action, preview: false },
+              action === "accept" ? "双方已同意认识。" : "已处理邀请。",
+              (x) => x.items?.[0]?.state === (action === "accept" ? "accepted" : "declined"),
+            ),
+          );
+        for (const r of s.invitations)
+          body.append(
+            el("p", "有人希望认识你 · " + r.statement),
+            row(
+              btn("同意认识", () => respond(r, "accept", "同意")),
+              btn("婉拒", () => respond(r, "decline", "拒绝"), "link"),
+            ),
+          );
+        if (!s.items.length)
+          body.append(
+            hint(
+              s.searched
+                ? "暂时没找到合适的人。可以缩短关键词，过些时候再找。"
+                : "不用先发布。说说想找什么，就能看看别人正在展示的内容。",
+            ),
+          );
+        for (const r of s.items) {
+          const a = el("article");
+          a.append(
+            el("p", r.statement),
+            hint(r.reason),
+            hint(expires(r.until_s)),
+            row(
+              btn("邀请认识", () => invite(r)),
+              btn(
+                "忽略",
+                () =>
+                  update("remember_opportunity", { intent_id: r.id }, "之后不再提醒这条。"),
+                "link",
+              ),
+            ),
+          );
+          body.append(a);
+        }
+        body.append(row(btn(s.searched ? "换个关键词" : "查找机会", search)));
+      }
+      function show(s, dr) {
+        if (!s || s.version !== 1) throw Error("请在对话中重新打开同路。");
+        state = s;
+        clearTimeout(renew);
+        info("");
+        $("number").textContent = "编号 " + s.public_user_id;
+        $("quota").textContent =
+          "已展示 " + s.quota.used + " / 5 条 · 还可展示 " + s.quota.remaining + " 条";
+        $("meter").replaceChildren(
+          ...Array.from({ length: 5 }, (_, i) => el("i", "", i < s.quota.used ? "used" : "")),
+        );
+        const wrap = $("sections");
+        wrap.replaceChildren();
+        for (const part of s.sections) {
+          const d = el("details"),
+            head = el("summary", part.title),
+            body = el("div");
+          const { id, items } = part;
+          d.id = id;
+          const meta =
+            id === "personal"
+              ? "资料、能力与经历"
+              : id === "people"
+                ? part.searched
+                  ? items.length + " 条结果"
+                  : part.invitations.length
+                    ? part.invitations.length + " 条邀请"
+                    : "找一找"
+                : items.filter((r) => r.shared).length +
+                  " 条展示" +
+                  (items.some((r) => !r.shared) ? " · 有草稿" : "");
+          head.append(el("small", meta));
+          d.append(head, body);
+          wrap.append(d);
+          if (id === "people") {
+            people(part, body);
+            d.open = !!part.searched;
+            continue;
+          }
+          if (id === "personal") {
+            const p = part.profile;
+            body.append(
+              el(
+                "p",
+                [p.display_name, p.bio, p.location, p.availability]
+                  .filter(Boolean)
+                  .join(" · ") || "可以先找人，资料随时补充。",
+              ),
+              row(btn("修改资料", () => profile(part))),
+            );
+            for (const skill of part.skills)
+              body.append(
+                el(
+                  "p",
+                  "能力 · " + skill.name + (skill.evidence ? " · " + skill.evidence : ""),
+                ),
+              );
+            for (const exp of part.history)
+              body.append(
+                el(
+                  "p",
+                  "经历 · " +
+                    [exp.title, exp.organization, exp.description]
+                      .filter(Boolean)
+                      .join(" · "),
+                ),
+              );
+            body.append(
+              row(
+                btn("添加能力", () => add(true)),
+                btn("添加经历", () => add(false)),
+              ),
+            );
+          } else if (!items.length)
+            body.append(
+              hint(
+                id === "need"
+                  ? "说说你想找什么，先写给自己看。"
+                  : "把能提供的帮助或商品写下来，再决定是否展示。",
+              ),
+            );
+          for (const r of items) body.append(describe(r));
+          if (id !== "personal")
+            body.append(
+              row(
+                btn(id === "need" ? "写下需求" : "写下服务或商品", () =>
+                  edit(id === "need" ? "需求" : "服务"),
+                ),
+              ),
+            );
+        }
+        function expand(id) {
+          const d = $(id);
+          d.open = true;
+          d.querySelector("summary").focus();
+        }
+        const next = s.next.action;
+        const primary = () => {
+          if (next === "inbox" || next === "people") expand("people");
+          else if (next === "draft")
+            expand(s.sections.find((x) => x.items.some((r) => !r.shared))?.id || "need");
+          else if (next === "search") search();
+          else edit();
+        };
+        const find = next === "search" || next === "people";
+        $("lead").replaceChildren(
+          btn(next === "review" ? "写一句话" : s.next.label, primary, "primary"),
+          btn(find ? "写一句话" : "找一找", find ? () => edit() : search, "link"),
+        );
+        closePanel(false);
+        if (s.preview) review(s.preview, dr);
+        if (s.selected) expand(s.sections.find((x) => x.title === s.selected).id);
+        const end = s.sections
+          .flatMap((x) => x.items)
+          .map((x) => x.until_s * 1000)
+          .filter((t) => t > Date.now());
+        if (end.length)
+          renew = setTimeout(
+            () => {
+              if (!panel.childElementCount && !busy) refresh();
+              else info("有内容已到期，请刷新查看。");
+            },
+            Math.min(2147483600, Math.min(...end) - Date.now() + 50),
+          );
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !busy && panel.childElementCount) cancel();
+      });
+      rpc("ui/initialize", {
+        protocolVersion: "2026-01-26",
+        appInfo: { name: "tongloo", version: "0.6.0" },
+        appCapabilities: {},
+      })
+        .then((r) => {
+          theme(r.hostContext);
+          send({ method: "ui/notifications/initialized", params: {} });
+          let height = 0;
+          new ResizeObserver(() => {
+            const h = Math.ceil(document.body.getBoundingClientRect().height);
+            if (h !== height) {
+              height = h;
+              send({ method: "ui/notifications/size-changed", params: { height } });
+            }
+          }).observe(document.body);
+          setTimeout(() => {
+            if (!state && !busy) refresh();
+          }, 1600);
+        })
+        .catch(() => info("当前应用暂时打不开首页，可以在对话里继续。"));
+    </script>
+  </body>
+</html>

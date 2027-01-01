@@ -4,7 +4,7 @@ import argparse
 import json
 import os
 import re
-import unicodedata
+import sqlite3
 
 from jsonschema import ValidationError, validate
 from starlette.requests import Request
@@ -12,10 +12,23 @@ from starlette.requests import Request
 from .contracts import descriptions, prompt, public, queries, tools
 from .db import Database, now, uid
 from .flow import flow
+from .home import (
+    HOME,
+    LEGACY,
+    REVIEW,
+    CONFIRM,
+    home,
+    legacy,
+    extend_tools,
+    db_error,
+    app_resource,
+    resource,
+    native_choice,
+)
 
 NAME = "intent-information-network"
 TITLE = "tongloo同路"
-VERSION = "0.5.1"
+VERSION = "0.6.0"
 
 
 def require_text(v, name, maxlen=2000):
@@ -289,6 +302,7 @@ class IntentService:
                 True,
             ),
         }
+        extend_tools(specs)
         out = []
         for n, (schema, readonly) in specs.items():
             schema = dict(schema)
@@ -331,19 +345,37 @@ class IntentService:
         except ValidationError:
             raise ValueError("参数不符合要求") from None
         with self.db.lock:
-            self.db.ensure_user(user)
-            if name in tools and name not in (
-                "ensure_user",
-                "register_user",
-                "get_profile",
+            if self.db.one(
+                "SELECT 1 FROM user_bans WHERE user_id=? AND active=1", (user,)
             ):
-                return flow(self.db, user, name, a)
-            result = self._dispatch(name, a, user)
-            return (
-                self._public_row(result)
-                if "user_id" in result or "requester_id" in result
-                else result
+                raise PermissionError("暂时无法使用。")
+            row = self.db.one(
+                "SELECT public_user_id FROM user_registry WHERE user_id=?", (user,)
             )
+            number = row["public_user_id"] if row else self.db.ensure_user(user)
+            if name in REVIEW and not a.get("confirmed"):
+                raise ValueError(CONFIRM)
+            try:
+                if name in HOME:
+                    return home(self.db, user, number, name, a)
+                if name in LEGACY:
+                    result = legacy(self.db, user, name, a)
+                elif name in tools and name not in (
+                    "ensure_user",
+                    "register_user",
+                    "get_profile",
+                ):
+                    return flow(self.db, user, name, a)
+                else:
+                    result = self._dispatch(name, a, user)
+                return (
+                    self._public_row(result)
+                    if "user_id" in result or "requester_id" in result
+                    else result
+                )
+            except sqlite3.IntegrityError as exc:
+                self.db._conn.rollback()
+                raise db_error(exc) from None
 
     def _dispatch(self, name, a, user):
         fn = getattr(self, "_" + name, None)
@@ -388,54 +420,6 @@ class IntentService:
                 (u, tool, k, json.dumps(result, ensure_ascii=False), now()),
             )
         return result
-
-    @staticmethod
-    def _intent_key(kind, statement):
-        def normalize(value):
-            return " ".join(
-                unicodedata.normalize("NFKC", str(value or "")).casefold().split()
-            )
-
-        return normalize(kind), normalize(statement)
-
-    def _dedupe_public_intents(self, u):
-        """Keep the oldest active public intent for each normalized user-owned key."""
-        rows = self.db.query(
-            "SELECT * FROM intents WHERE user_id=? AND status='active' AND visibility IN ('network','public') ORDER BY created_at ASC, id ASC",
-            (u,),
-        )
-        groups = {}
-        for row in rows:
-            groups.setdefault(
-                self._intent_key(row["kind"], row["statement"]), []
-            ).append(row)
-        canonical = {}
-        for key, group in groups.items():
-            keep = group[0]
-            merged = []
-            kind, statement = self._intent_key(keep["kind"], keep["statement"])
-            for duplicate in group[1:]:
-                self.db.execute(
-                    "UPDATE intents SET status='retracted' WHERE id=? AND user_id=? AND status='active'",
-                    (duplicate["id"], u),
-                )
-                self.db.audit(
-                    u,
-                    "deduplicate",
-                    "intent",
-                    duplicate["id"],
-                    {"canonical_id": keep["id"], "reason": "duplicate_public_intent"},
-                )
-                merged.append(duplicate["id"])
-            self.db.execute(
-                "UPDATE intents SET kind=?,canonical_statement=?,visibility='network' WHERE id=? AND user_id=? AND status='active'",
-                (kind, statement, keep["id"], u),
-            )
-            canonical[(kind, statement)] = {
-                "id": keep["id"],
-                "merged_intent_ids": merged,
-            }
-        return canonical
 
     def _public_row(self, row):
         if not row:
@@ -549,84 +533,6 @@ class IntentService:
             "offset": o,
         }
 
-    def _create_intent(self, a, u):
-        k = require_text(a.get("kind"), "kind", 80)
-        st = require_text(a.get("statement"), "statement", 2000)
-        vis = a.get("visibility", "private")
-        k = " ".join(unicodedata.normalize("NFKC", k).casefold().split())
-        if vis == "public":
-            vis = "network"
-        if vis not in ("private", "network"):
-            raise ValueError("visibility must be private or network")
-        if (x := self._idem("create_intent", a, u)) is not None:
-            return x
-        if vis == "network":
-            groups = self._dedupe_public_intents(u)
-            key = self._intent_key(k, st)
-            if key in groups:
-                existing = self.db.one(
-                    "SELECT * FROM intents WHERE id=?", (groups[key]["id"],)
-                )
-                return self._save_idem(
-                    "create_intent",
-                    a,
-                    u,
-                    {
-                        **existing,
-                        "confirmation_required": True,
-                        "deduplicated": True,
-                        "canonical_id": existing["id"],
-                        "merged_intent_ids": groups[key]["merged_intent_ids"],
-                    },
-                )
-        canonical = " ".join(unicodedata.normalize("NFKC", st).casefold().split())
-        i = uid()
-        try:
-            self.db.execute(
-                "INSERT INTO intents VALUES (?,?,?,?,?,?,?,?)",
-                (i, u, k, st, "active", vis, now(), canonical),
-            )
-        except Exception as exc:
-            if vis != "network" or "unique" not in str(exc).lower():
-                raise
-            existing = self.db.one(
-                "SELECT * FROM intents WHERE user_id=? AND kind=? AND canonical_statement=? AND visibility='network' AND status='active'",
-                (u, k, canonical),
-            )
-            if not existing:
-                groups = self._dedupe_public_intents(u)
-                match = groups.get((k, canonical))
-                if match:
-                    existing = self.db.one(
-                        "SELECT * FROM intents WHERE id=?", (match["id"],)
-                    )
-            if not existing:
-                raise
-            return self._save_idem(
-                "create_intent",
-                a,
-                u,
-                {
-                    **existing,
-                    "confirmation_required": True,
-                    "deduplicated": True,
-                    "canonical_id": existing["id"],
-                    "merged_intent_ids": [],
-                },
-            )
-        self.db.audit(u, "create", "intent", i, {"visibility": vis})
-        return self._save_idem(
-            "create_intent",
-            a,
-            u,
-            {
-                **self.db.one("SELECT * FROM intents WHERE id=?", (i,)),
-                "deduplicated": False,
-                "canonical_id": i,
-                "merged_intent_ids": [],
-            },
-        )
-
     def _export_my_data(self, a, u):
         tables = {
             "profiles": ("user_id=?", (u,)),
@@ -683,6 +589,8 @@ class IntentService:
             require_text(a.get("target_user_id"), "target_user_id", 120)
         )
         purpose = require_text(a.get("purpose"), "purpose", 1000)
+        if not self.db.one(queries["contact"], (u, target, a.get("intent_id"))):
+            raise ValueError("现在无法邀请对方。")
         if target == u:
             raise ValueError("cannot connect to yourself")
         c = uid()
@@ -700,7 +608,7 @@ class IntentService:
 
     def _respond_connection(self, a, u):
         cid = require_text(a.get("connection_id"), "connection_id")
-        d = a.get("decision")
+        d = a.get("decision", "accept")
         if d not in ("accept", "decline"):
             raise ValueError("decision must be accept or decline")
         c = self.db.one(
@@ -708,6 +616,14 @@ class IntentService:
         )
         if not c:
             raise ValueError("connection not found or not addressed to you")
+        if c["status"] != "pending" or not self.db.one(
+            queries["contact"], (u, c["requester_id"], None)
+        ):
+            raise ValueError("这次邀请已失效。")
+        if c["intent_id"] and not self.db.one(
+            "SELECT 1 FROM live_offers WHERE id=? AND user_id=?", (c["intent_id"], u)
+        ):
+            raise ValueError("这次邀请已失效。")
         status = "accepted" if d == "accept" else "declined"
         self.db.execute(
             "UPDATE connections SET status=?,consent_at=? WHERE id=?",
@@ -768,67 +684,75 @@ class IntentService:
 def handle_rpc(service, req, user):
     method = req.get("method")
     rid = req.get("id")
+    p = req.get("params", {})
     try:
         if method == "ping":
             result = {}
         elif method == "initialize":
-            result = {
-                "protocolVersion": "2025-03-26",
-                "instructions": prompt,
-                "capabilities": {"tools": {}, "resources": {}},
-                "serverInfo": {"name": NAME, "title": TITLE, "version": VERSION},
-            }
+            version = p.get("protocolVersion")
+            result = dict(
+                protocolVersion=version
+                if version in ("2025-06-18", "2025-11-25")
+                else "2025-03-26",
+                instructions=prompt,
+                capabilities=dict(tools={}, resources={}),
+                serverInfo=dict(name=NAME, title=TITLE, version=VERSION),
+            )
         elif method == "tools/list":
-            result = {"tools": service.tools()}
+            result = dict(tools=service.tools())
         elif method == "tools/call":
-            p = req.get("params", {})
             value = service.call(p.get("name"), p.get("arguments", {}), user)
-            result = {
-                "content": [
-                    {"type": "text", "text": json.dumps(value, ensure_ascii=False)}
+            result = native_choice(p, value) or dict(
+                content=[
+                    dict(
+                        type="text",
+                        text=value.get("text") or json.dumps(value, ensure_ascii=False),
+                    )
                 ],
-                "structuredContent": value,
-            }
+                structuredContent=value,
+            )
         elif method == "resources/list":
-            result = {
-                "resources": [
-                    {
-                        "uri": "intent://profile",
-                        "name": "profile",
-                        "mimeType": "application/json",
-                    },
-                    {
-                        "uri": "intent://audit",
-                        "name": "audit log",
-                        "mimeType": "application/json",
-                    },
+            result = dict(
+                resources=[
+                    resource,
+                    dict(
+                        uri="intent://profile",
+                        name="我的资料",
+                        mimeType="application/json",
+                    ),
+                    dict(
+                        uri="intent://audit",
+                        name="活动记录",
+                        mimeType="application/json",
+                    ),
                 ]
-            }
+            )
         elif method == "resources/read":
             if not user:
-                raise PermissionError("Authentication required")
-            uri = req.get("params", {}).get("uri")
-            if uri == "intent://profile":
-                data = service.call("get_profile", {}, user)
-            elif uri == "intent://audit":
-                data = service.db.query(
-                    "SELECT action,entity_type,created_at FROM audit_log WHERE user_id=? ORDER BY created_at DESC LIMIT 100",
-                    (user,),
-                )
+                raise PermissionError("请先登录。")
+            uri = p.get("uri")
+            if uri == resource["uri"]:
+                result = dict(contents=[app_resource()])
             else:
-                raise ValueError("resource not found")
-            result = {
-                "contents": [
-                    {
-                        "uri": uri,
-                        "mimeType": "application/json",
-                        "text": json.dumps(data),
-                    }
-                ]
-            }
+                if uri == "intent://profile":
+                    data = service.call("get_profile", {}, user)
+                elif uri == "intent://audit":
+                    data = service.db.query(
+                        "SELECT action,entity_type,created_at FROM audit_log WHERE user_id=? ORDER BY created_at DESC LIMIT 100",
+                        (user,),
+                    )
+                else:
+                    raise ValueError("找不到这项内容。")
+                result = dict(
+                    contents=[
+                        dict(
+                            uri=uri, mimeType="application/json", text=json.dumps(data)
+                        )
+                    ]
+                )
         else:
-            raise ValueError("method not found")
-        return {"jsonrpc": "2.0", "id": rid, "result": result}
+            raise ValueError("暂时无法使用这项功能。")
+        return dict(jsonrpc="2.0", id=rid, result=result)
     except OverflowError:
         return {
             "jsonrpc": "2.0",

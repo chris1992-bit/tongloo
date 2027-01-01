@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "intent-mcp-server"
-version = "0.5.1"
+version = "0.6.0"
 description = "tongloo同路 · 生活与工作中的机会连接器"
 requires-python = ">=3.11"
 license = "MIT"
@@ -20,4 +20,4 @@ intent-mcp-server = "intent_server.server:main"
 packages = ["intent_server"]
 
 [tool.setuptools.package-data]
-intent_server = ["*.sql"]
+intent_server = ["*.sql", "*.html"]

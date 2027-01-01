@@ -14,7 +14,6 @@ CREATE TABLE IF NOT EXISTS profiles (id TEXT PRIMARY KEY, user_id TEXT UNIQUE NO
 CREATE TABLE IF NOT EXISTS capabilities (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, name TEXT NOT NULL, level TEXT NOT NULL DEFAULT 'intermediate', evidence TEXT NOT NULL DEFAULT '', UNIQUE(user_id,name));
 CREATE TABLE IF NOT EXISTS experiences (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, title TEXT NOT NULL, organization TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', started_at TEXT, ended_at TEXT);
 CREATE TABLE IF NOT EXISTS intents (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, kind TEXT NOT NULL, statement TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', visibility TEXT NOT NULL DEFAULT 'private', created_at TEXT NOT NULL, canonical_statement TEXT NOT NULL DEFAULT '');
-CREATE UNIQUE INDEX IF NOT EXISTS uq_network_intent_canonical ON intents(user_id,kind,canonical_statement) WHERE visibility='network' AND status='active' AND canonical_statement<>'';
 CREATE TABLE IF NOT EXISTS connections (id TEXT PRIMARY KEY, requester_id TEXT NOT NULL, target_user_id TEXT NOT NULL, intent_id TEXT, purpose TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', consent_at TEXT, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS outcomes (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, connection_id TEXT, summary TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'reported', metric TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS audit_log (id TEXT PRIMARY KEY, user_id TEXT, action TEXT NOT NULL, entity_type TEXT NOT NULL, entity_id TEXT, metadata TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL);
@@ -56,7 +55,7 @@ class Database:
             self._conn.executescript(SCHEMA)
             scripts = [
                 Path(__file__).with_name(f).read_text()
-                for f in ("registry.sql", "opportunities.sql")
+                for f in ("registry.sql", "opportunities.sql", "home.sql")
             ]
             self._conn.executescript("BEGIN IMMEDIATE;" + "".join(scripts) + "COMMIT;")
         else:

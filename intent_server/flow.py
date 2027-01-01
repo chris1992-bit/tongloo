@@ -35,8 +35,6 @@ def flow(db, u, name, a):
                 write("sync", json.dumps(a), uid())
             else:
                 raise ValueError("需要摘要和期限")
-        if action != "list":
-            db.execute("DELETE FROM summaries WHERE until_s<=unixepoch()")
         return dict(items=read("summaries"))
     if action not in ("view", "list") and not a["preview"] and not a["confirmed"]:
         raise ValueError("需要明确同意")

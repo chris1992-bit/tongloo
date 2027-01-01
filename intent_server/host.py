@@ -25,6 +25,12 @@ def on_event(event, call, infer):
         verified = call(
             "evaluate_opportunity", dict(**bounds, assessment=hit["assessment"])
         )["items"]
-        if verified:
+        if (
+            verified
+            and call(
+                "remember_opportunity",
+                dict(intent_id=verified[0]["id"], confirmed=True),
+            )["fresh"]
+        ):
             return verified
     return []
