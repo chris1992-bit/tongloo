@@ -78,3 +78,42 @@ summary{font-size:18px}footer{font-size:12px}
 }
 @media(max-height:510px) and (orientation:landscape){.hero{margin-top:0}.scene{display:none}.story .hero,.story .next{padding:30px 0}.lead{margin:12px 0}.next p{font-size:16px}.down{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero{margin-top:0}.blue{transition:none}.scene{position:absolute;top:0;width:100%}}
+
+.era{color:#414a57;margin:0;font-size:clamp(17px,1.5vw,25px);font-weight:550}
+h1{font:650 clamp(90px,11vw,195px)/1.08 system-ui;letter-spacing:-.075em;margin:12px 0 20px;padding-right:.07em;color:#182838}
+h1 em{color:#276cac;font:500 .55em/1 system-ui;letter-spacing:-.08em;display:inline-block;vertical-align: .14em;margin:0 .11em}
+.hero .lead{font-size:clamp(17px,1.93vw,34px);color:#131c27;margin:0;font-weight:600}
+.vision{font-size:14px;margin:6px 0 32px;color:#576270}
+.next{gap:0;padding:0}
+.pair,.meet{display:flex;flex-direction:column;width:100%;justify-content:flex-end;min-height:calc(var(--h) / 2);padding-bottom:7vh;transform:translateY(calc(-1 * var(--gap,0px)))}
+.meet{justify-content:flex-start;padding:7vh 0 0;transform:translateY(var(--gap,0px))}
+.next p{margin:0 0 16px;font-size:clamp(16px,1.38vw,24px)}
+.pair p{color:#326599;font-weight:600}
+.steps{position:relative;padding:100px 6%;background:white}
+.steps h2{font-size:clamp(34px,4vw,62px);line-height:1.2;letter-spacing:-.04em}
+.steps p,.info .inside>p{margin:24px 0 44px;font-size:19px}
+.steps p a{padding:0 4px}
+dl{margin:0 0 32px}
+dl div{display:grid;grid-template-columns:28% 1fr;align-items:baseline;padding:28px 0;border-top:1px solid #dae0ea}
+dt{font-size:25px;font-weight:600}
+dd{margin:0;color:#465060;font-size:18px}
+.info h2{margin-bottom:0}
+.steps [role=status]{margin-top:10px}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+nav{gap:14px}.brand span{font-size:15px}
+.story{--pic:max(138px,min(92vw,45svh,calc(100svh - 399px)))}
+.era{font-size:clamp(14px,4vw,20px)}
+h1{font-size:min(24vw,12svh);margin:7px 0 12px}
+.hero .lead{font-size:min(4.65vw,24px);letter-spacing:-.045em}
+.vision{margin:3px 0 18px;font-size:13px}
+.hero{padding-top:calc(var(--pic) + 10px)}
+.hint{font-size:13px}
+.next{padding:calc(var(--pic) + 14px) 0 45px;gap:22px}
+.pair,.meet{padding:0;min-height:auto}
+.next p{font-size:min(4.12vw,20px);margin-bottom:10px}
+.steps{padding:64px 6%}
+.steps p,.info .inside>p,dd{font-size:16px}
+dl div{display:block;padding:22px 0}dt{font-size:21px;margin-bottom:7px}
+}
+@media(max-width:350px){.brand span{display:none}}
+@media(forced-colors:active){h1{color:CanvasText}}

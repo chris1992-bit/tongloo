@@ -54,12 +54,19 @@ let pending=false
 const clamp=x=>Math.max(0,Math.min(1,x))
 function draw(){
  pending=false
- if(reduce.matches){scene.removeAttribute('style');echo.removeAttribute('style');return}
+ if(reduce.matches){scene.removeAttribute('style');echo.removeAttribute('style');$('.next').removeAttribute('style');return}
  const t=clamp(scrollY/($('.hero').offsetHeight||1)),m=mobile.matches
- scene.style.setProperty('--advance',((m?7:4)*t*t*(3-2*t))+'vw')
- scene.style.setProperty('--light',Math.sin(t*Math.PI)*.92)
- echo.style.setProperty('--advance',3.6*t+'vw');echo.style.setProperty('--light',Math.sin(t*Math.PI)*.95)
- scene.style.setProperty('--veil',m?1:1-.7*clamp((t-.45)*2.4))
+ scene.style.setProperty('--advance',((m?5:6)*t*t*(3-2*t))+'vw')
+ scene.style.setProperty('--light',Math.sin(t*Math.PI*.61)*.94)
+ echo.style.setProperty('--advance',3.6*t+'vw');echo.style.setProperty('--light',Math.sin(t*Math.PI*.66)*.95)
+ $('.next').style.setProperty('--gap',(1-t)*2.5+'vw')
+ scene.style.setProperty('--veil',m?1:1-.18*t)
 }
 function update(){if(!pending){pending=true;requestAnimationFrame(draw)}}
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);reduce.addEventListener('change',update);draw()
+function openSection(){
+ const section=document.getElementById(location.hash.slice(1))
+ if(section instanceof HTMLDetailsElement)section.open=true
+}
+addEventListener('hashchange',openSection)
+openSection()

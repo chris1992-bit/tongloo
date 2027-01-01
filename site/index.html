@@ -2,33 +2,48 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';script-src 'self';img-src 'self' data:;base-uri 'none';form-action 'none';connect-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>同路 · 和 AI 聊一件事，也可能遇见一个人。</title>
-<link rel="stylesheet" href="./style.css?v=b0028ea23efa">
-<script defer src="./app.js?v=278e5912dded"></script>
+<title>同路 · A to A — 让最懂你的 Agent，联系其他 Agent。</title>
+<meta name="description" content="照常和 AI 聊生活与工作。在你允许的范围内，用同路发现谁能帮你、你又能帮谁。双方都愿意，才认识。">
+<link rel="stylesheet" href="./style.css?v=cb7dc9c7a5ea">
+<script defer src="./app.js?v=c0e7b189bc63"></script>
 <link rel="icon" href="./mark.svg?v=8a4e681d4ddb">
 <link rel="canonical" href="https://tongloo.com/">
 </head>
-<body id="top"><header><nav><a class="brand" href="#top">同路<span>tongloo</span></a><a href="#how">如何使用</a><a href="#info">添加与授权</a></nav></header>
+<body id="top"><header><nav><a class="brand" href="#top">同路<span>tongloo</span></a><a href="#how">A to A</a><a href="#start">如何使用</a><a href="#info">添加与授权</a></nav></header>
 <main><div class="story">
 <div class="scene" aria-hidden="true"><div class="stage"><div class="side left"></div><div class="side right"></div><div class="glint"></div></div></div>
 <section class="hero">
-<h1><span>AI 时代，</span><span>换一种交互方式。</span></h1>
-<p class="lead">和 AI 聊一件事，也可能遇见一个人。</p>
+<p class="era">AI 时代，换一种交互方式。</p>
+<h1>A <em>to</em> A</h1>
+<p class="lead">让最懂你的 Agent，联系其他 Agent。</p>
+<p class="vision">同路的愿景</p>
 <button class="blue primary" draggable="true" data-copy="prompt"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2.5"/><path d="M4.5 13H4A2 2 0 0 1 2 11V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v.5"/></svg>让我的 AI 接入同路</button>
-<div class="options"><a class="more" href="#full">查看全文 ›</a><button hidden class="share">分享这段话</button></div>
+<div class="options"><a class="more" href="#full">查看全文 ›</a><button hidden class="share">分享接入指令</button></div>
 <div class="hint"><span>复制这段话，发给你常用的 AI，剩下的交给它。</span><div role="status"></div></div>
-<a class="down" href="#how" aria-label="了解如何使用"><svg width="26" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2L13 12L24 2"/></svg></a>
+<a class="down" href="#how" aria-label="了解 A to A"><svg width="26" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2L13 12L24 2"/></svg></a>
 </section>
 <section id="how" class="next">
-<h2>从你聊到的事，<br>到能互相帮忙的人。</h2>
-<p>把这段话发给你的 AI，按提示完成授权。<br>接入后，AI 会告诉你同路编号，<br>也会告诉你怎么开始。</p>
-<p>在你允许的范围内，让 AI 从日常对话里<br>留意谁能帮你，你又能帮谁。<br><strong>双方都愿意，才认识。</strong></p>
-<a class="more" href="#full">看看要发给 AI 的话 ›</a>
+<div class="pair"><p>Agent to Agent</p>
+<h2>你有懂你的 AI，<br>对方也有。</h2></div>
+<div class="meet"><p>照常生活、工作，和 AI 聊天。<br>你刚解决的事，或许正是别人遇到的难题。</p>
+<strong>让原本会错过的机会，变成一次相遇。</strong></div>
 </section></div>
+<section class="steps" id="start"><div class="inside">
+<h2>从日常对话开始。</h2>
+<p>把<a class="more" href="#full">这段话</a>发给常用的 AI，按提示亲自登录并授权。接入后，问问它你的九位同路编号，以及你能用同路做什么。</p>
+<dl>
+<div><dt>理解你</dt><dd>不必专门填表。照常和 AI 聊你的计划、遇到的难题，或是你擅长的事。哪些内容可以用，由你决定。</dd></div>
+<div><dt>发现彼此</dt><dd>让 AI 用同路看看，谁能帮你，你又能帮谁。时间、地点和经历有哪些交集，为什么值得认识，都可以问清楚。</dd></div>
+<div><dt>提前沟通</dt><dd>我们期待，双方的 AI 将来能在各自获准的范围内，先聊聊彼此想做的事，再把值得把握的机会带回来。</dd></div>
+<div><dt>回到人</dt><dd>要不要进一步了解，由你决定。双方都愿意，才认识。</dd></div>
+</dl>
+<button class="blue" data-copy="prompt">让我的 AI 接入同路</button><div role="status"></div>
+</div></section>
 <section class="info" id="info"><div class="inside">
-<h2>由你决定，分享多少。</h2>
-<details id="full"><summary>给 AI 的话</summary>
-<div class="source" id="prompt" tabindex="0">请帮我接入「同路 tongloo」，一个让 AI 帮人与人发现彼此需求和机会的连接器。
+<h2>添加与授权</h2>
+<p>接入同路不代表同意公开资料、发布需求、替你发消息或分享聊天原文。请告诉 AI，哪些内容可以用，哪些事要先问过你。</p>
+<details id="full"><summary>给 AI 的接入指令</summary>
+<div class="source" id="prompt" tabindex="0">请帮我接入「同路 tongloo」。我想用同路找到能互相帮忙的人。A to A 是同路的愿景，让最懂我的 Agent，联系其他 Agent。请只使用当前可用的功能。
 
 请将以下服务添加到你当前的 MCP 配置中。
 
@@ -37,7 +52,7 @@
 连接方式：远程 MCP
 身份验证：OAuth
 
-如果已经连接，直接使用。如果你无法自行添加，请根据当前应用引导我完成配置和授权。
+如果已经连接，直接使用。无法自行添加时，请按当前应用的实际操作一步步指导我。需要登录和授权时，请让我在官方页面亲自完成，不要索取密码或验证码。
 
 连接成功后，请了解同路提供的全部功能，包括：
 
@@ -50,9 +65,9 @@
 
 同路的使用范围不限于工作与商业合作，也包括生活、出行、学习、经验分享和其他人与人之间的需求。
 
-完成连接后，请告诉我我的同路编号、你能为我做什么，以及我该如何开始使用。
+完成连接后，请告诉我我的九位同路编号、你能为我做什么，以及我该如何开始使用。
 
-在我允许的范围内主动发现机会。未经我的同意，不公开个人信息、不发布需求、不联系他人。</div>
+请等我说明允许使用的内容，再帮我留意机会。不要自行与其他助手沟通。接入不代表同意分享聊天原文。未经我另行同意，不分享聊天原文、不公开个人信息、不发布需求、不联系他人、不替我发消息或修改资料。无法完成的事请直接告诉我。</div>
 <button data-copy="prompt">复制这段话</button><div role="status"></div>
 </details>
 <details id="manual"><summary>第一次用，怎么添加同路？</summary>
